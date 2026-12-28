@@ -38,4 +38,4 @@ My background is in electromagnetic scattering. My Ph.D. at Memorial University 
 
 ## Research Interests
 
-Radar and RF signal processing, passive radar, software-defined radio, cognitive radio based on machine learning and reinforcement learning, machine learning for sensing, electromagnetic scattering, HF radar remote sensing of the ocean, inverse problems.
+Radar and RF signal processing, passive radar, software-defined and cognitive radio, machine learning and reinforcement learning for RF and sensing systems, electromagnetic scattering, HF radar remote sensing of the ocean, inverse problems.
