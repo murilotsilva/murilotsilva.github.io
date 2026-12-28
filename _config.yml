@@ -7,9 +7,7 @@ first_name: Murilo
 middle_name: T.
 last_name: Silva
 email: murilotxs@gmail.com
-description: | # the ">" symbol means to ignore newlines until "footer_text:"
-  Project Engineer at C-CORE
-  P.Eng., Ph.D. in Engineering from Memorial University of Newfoundland.
+description: "Murilo T. Silva, Ph.D., P.Eng. Electrical engineer and researcher in radar, RF systems and applied electromagnetics at C-CORE, St. John's, Canada."
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
@@ -47,9 +45,9 @@ max_width: 800px
 # Open Graph & Schema.org
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: https://murilotsilva.github.io/assets/img/profilepic_small.png # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -57,7 +55,7 @@ og_image: # The site-wide (default for all links) Open Graph preview image
 
 github_username: murilotsilva # your GitHub user name
 gitlab_username: # your GitLab user name
-twitter_username: murilotsilva # your Twitter handle
+twitter_username: # your Twitter handle
 mastodon_username: # your mastodon instance+username in the format instance.tld/@username
 linkedin_username: murilots # your LinkedIn user name
 scholar_userid: 1rOPNYEAAAAJ # your Google Scholar ID
@@ -151,7 +149,7 @@ collections:
   news:
     defaults:
       layout: post
-    output: true
+    output: false # keep the source files, but do not publish the pages
     permalink: /news/:path/
   projects:
     output: true
@@ -227,7 +225,7 @@ jekyll-minifier:
 # -----------------------------------------------------------------------------
 
 jekyll-archives:
-  enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
+  enabled: [] # e.g. [year, tags, categories]; enables year, tag and category archives (remove if you need to disable one of them).
   layouts:
     year: archive-year
     tag: archive-tag

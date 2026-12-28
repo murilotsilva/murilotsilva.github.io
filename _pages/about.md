@@ -3,12 +3,13 @@ layout: about
 title: About
 permalink: /
 subtitle: |
- <b>Project Engineer</b> @ <a href='https://c-core.ca/'>C-CORE</a> <br />
- <b>P.Eng., Ph.D. in Electrical Engineering</b>, <a href="https://mun.ca/">Memorial Univeristy</a>
+ <b>Project Engineer, Defence and Space Systems</b> @ <a href='https://c-core.ca/'>C-CORE</a> <br />
+ <b>P.Eng., Ph.D. in Electrical Engineering</b>, <a href="https://mun.ca/">Memorial University</a>
 
 profile:
   align: right
   image: profilepic_small.png
+  image_alt: Murilo T. Silva
   image_circular: true # crops the image to make it circular
   # address: >
   #   <p>555 your office number</p>
@@ -18,11 +19,23 @@ profile:
 news: false  # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true  # includes social icons at the bottom of the page
+# Markdown shown after the selected publications
+after_papers: |
+  ## Teaching and Service
+
+  - Evaluator for graduate theses and proposals, Memorial University of Newfoundland.
+  - Reviewer for IEEE Geoscience and Remote Sensing Letters, Radio Science, Frontiers in Marine Science and the Canadian Journal of Electrical and Computer Engineering.
+  - Communications Officer, IEEE Newfoundland and Labrador Section, 2019 to 2025. NECEC organizing committee, 2020 to 2025.
+  - Teaching assistant at Memorial University, 2016 to 2020, including Electromagnetic Fields and Antenna Theory.
 ---
 ## About Me
 
-I am a Project Engineer in the Remote Sensing Systems team at [C-CORE](https://www.c-core.ca/ "C-CORE"){:target="_blank"}, where I focus on the intersection of applied electromagnetics, radar systems, and data-driven intelligence. My work involves the end-to-end development of advanced sensing technologies, ranging from high-fidelity EM modeling to the implementation of machine learning architectures for complex signal processing.
+I am an electrical engineer and researcher working on radar, RF systems and applied electromagnetics. I am a Project Engineer in the Defence and Space Systems group at [C-CORE](https://www.c-core.ca/) in St. John's, Newfoundland and Labrador.
 
-I hold a Ph.D. and an M.Eng. in Electrical Engineering from [Memorial University of Newfoundland](http://www.mun.ca){:target="_blank"}, and a B.Eng. in Industrial Electrical Engineering from the [Instituto Federal de Educação, Ciência e Tecnologia da Bahia (IFBA)](https://portal.ifba.edu.br/ "IFBA"){:target="_blank"}. My doctoral research addressed the limitations of radar cross-section (RCS) modeling by developing a novel approach for calculating electromagnetic scattering over surfaces with large-scale ocean waves. My master’s research proposed a nonlinear extraction method for directional ocean wave spectra from bistatic HF radar data, utilizing Tikhonov regularization in Hilbert spaces to solve complex inverse problems in maritime sensing.
+My current work is applied R&D for defence and space. It includes [radar detection of small uncrewed aircraft](https://c-core.ca/solutions/countering-uas-threats/), the effects of high-power microwaves on electronics, and machine learning for SAR imagery. I also worked on the P-band calibration transponder for ESA's [Biomass mission](https://c-core.ca/thirty-years-of-space/), on requirements, test planning and verification.
 
-Beyond my research, I am dedicated to professional service and the advancement of engineering excellence, having served as the Communications Officer for the IEEE Newfoundland and Labrador Section from 2019 to 2025. My current research interests include autonomous sensing systems, cognitive radar architectures, and the application of reinforcement learning to electromagnetic spectrum management.
+My background is in electromagnetic scattering. My Ph.D. at Memorial University derived HF radar cross-section models of the ocean surface that remain valid at large wave heights. My M.Eng. developed a nonlinear method to extract directional ocean wave spectra from bistatic HF radar data, using Tikhonov regularization in Hilbert scales.
+
+## Research Interests
+
+Radar and RF signal processing, passive radar, software-defined radio, cognitive radio based on machine learning and reinforcement learning, machine learning for sensing, electromagnetic scattering, HF radar remote sensing of the ocean, inverse problems.

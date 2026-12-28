@@ -26,7 +26,7 @@ layout: default
               {% include figure.html 
               path=profile_image_path 
               class=profile_image_class
-              alt=page.profile.image -%}
+              alt=page.profile.image_alt -%}
             {% endif -%}
             {%- if page.profile.address %}
             <div class="address">
@@ -47,6 +47,11 @@ layout: default
           {% if page.selected_papers -%}
             <!-- Selected papers -->
             {%- include selected_papers.html %}
+          {%- endif %}
+          {% if page.after_papers -%}
+          <div class="clearfix">
+            {{ page.after_papers | markdownify }}
+          </div>
           {%- endif %}
           {%- if page.social %}
           <!-- Social -->
