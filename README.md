@@ -452,6 +452,19 @@ The theme allows you to create blog posts in the [distill.pub](https://distill.p
 
 For more details on how to create distill-styled posts using `<d-*>` tags, please refer to [the example](https://alshedivat.github.io/al-folio/blog/2021/distill/).
 
+#### Before republishing a post
+
+The ocean wave spectrum posts are offline (`published: false`). The master bibliography they were written with is private: it lives in `_private/`, which git ignores, so a published post cannot use it.
+
+Before republishing a post:
+
+1. Create a public `.bib` file in `assets/bibliography/` with only the entries that the post cites.
+2. Point the `bibliography` field in the post's front matter to that file.
+3. Remove `published: false`.
+
+Part II also cites `Feddersen2019`, which is not in the master bibliography. Find the source or remove the citation before republishing.
+The likely source is F. Feddersen, "Waves in the Ocean: Linear Treatment", lecture notes, Scripps Institution of Oceanography, 4 March 2019 ([PDF](https://jklymak.github.io/Phy426/pdfs/LinearWaveNotes_4March2019.pdf)). Confirm it first.
+
 #### Full support for math & code
 
 **al-folio** supports fast math typesetting through [MathJax](https://www.mathjax.org/) and code syntax highlighting using [GitHub style](https://github.com/jwarby/jekyll-pygments-themes):
