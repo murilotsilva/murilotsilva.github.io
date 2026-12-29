@@ -34,13 +34,4 @@ nav_order: 1
   {% bibliography -f papers -q @*[year={{y}} && keywords=thesis]* %}
 {% endfor %}
 
-{% if site.posts.size > 0 -%}
-<h2>Technical Notes</h2>
-<ul>
-{%- for post in site.posts reversed %}
-  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
-{%- endfor %}
-</ul>
-{%- endif %}
-
 </div>

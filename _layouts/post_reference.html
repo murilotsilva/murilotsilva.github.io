@@ -1,0 +1,13 @@
+---
+---
+{%- if entry.doi -%}
+  {%- assign link = entry.doi | prepend: 'https://doi.org/' -%}
+{%- else -%}
+  {%- assign link = entry.url -%}
+{%- endif -%}
+{%- if link and link != '' -%}
+  {%- capture anchor -%}<a href="{{ link | escape_once }}">{{ link | escape_once }}</a>{%- endcapture -%}
+  {{ reference | replace: link, anchor }}
+{%- else -%}
+  {{ reference }}
+{%- endif -%}

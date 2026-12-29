@@ -460,7 +460,33 @@ Before republishing a post:
 
 1. Create a public `.bib` file in `assets/bibliography/` with only the entries that the post cites.
 2. Point the `bibliography` field in the post's front matter to that file.
-3. Remove `published: false`.
+3. Add `math: true` to the front matter. Without it MathJax does not load, and some equations show as raw TeX.
+4. Remove `published: false`.
+
+#### Writing posts
+
+Drafts stay on this computer: git ignores `_drafts/` and `_private/`, so back them up yourself. Never run `bin/deploy` here, because it deletes ignored files. Pushing to `master` deploys the site.
+
+**Preview a draft**
+
+1. Copy `_drafts/template.md` to `_drafts/my-post.md` and delete the `published: false` line.
+2. Run `bundle install` once, then `bundle exec jekyll serve --drafts`, and open <http://localhost:4000/blog/>. If the draft has a future date, add `--future`.
+
+Any image in a post is public once it is committed to `assets/img/`.
+
+**Add citations**
+
+1. Copy each cited entry from `_private/MasterLibrary.bib` to `_bibliography/posts.bib`. Remove private fields such as `file`, `groups` and `abstract`.
+2. Cite with `{% cite Key %}` and list the cited works at the end with `{% bibliography --cited %}`.
+
+If a key is not in `posts.bib`, the build stops and names the key.
+
+**Publish**
+
+1. Move the draft to `_posts/YYYY-MM-DD-my-post.md`, with the same date in its front matter. The post appears at `/blog/YYYY/my-post/`. Posts with a future date are not published.
+2. Commit the post, its images and `posts.bib`, and push to `master`.
+
+The Notes menu item, the blog page and the feed link appear with the first published post.
 
 #### Full support for math & code
 

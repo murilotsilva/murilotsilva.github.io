@@ -98,8 +98,10 @@ bing_site_verification:  # out your bing-site-verification ID (Bing Webmaster)
 # Blog
 # -----------------------------------------------------------------------------
 blog_name: Scattered Notes # blog_name will be displayed in your blog page
-blog_nav_title: # your blog must have a title for it to be displayed in the nav bar
-blog_description: 
+blog_nav_title: Notes # your blog must have a title for it to be displayed in the nav bar
+blog_description:
+author: # used by jekyll-feed
+  name: Murilo T. Silva
 permalink: /blog/:year/:title/
 
 # Pagination
@@ -210,6 +212,15 @@ defaults:
       path: "assets/**/*.*"
     values:
       sitemap: false
+  # Citations in posts: author-year, from posts.bib, with their own list template
+  - scope:
+      path: ""
+      type: posts
+    values:
+      scholar:
+        bibliography: posts.bib
+        bibliography_template: post_reference
+        sort_by: name, year
 
 # -----------------------------------------------------------------------------
 # Jekyll Minifier
@@ -234,8 +245,6 @@ jekyll-archives:
     year: '/blog/:year/'
     tag: '/blog/tag/:name/'
     category: '/blog/category/:name/'
-
-display_tags: false # ['formatting', 'images', 'links', 'math', 'code'] # this tags will be dispalyed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
@@ -326,7 +335,7 @@ enable_panelbear_analytics: false  # enables panelbear analytics
 enable_google_verification: false  # enables google site verification
 enable_bing_verification:   false  # enables bing site verification
 enable_masonry:             true   # enables automatic project cards arangement
-enable_math:                true   # enables math typesetting (uses MathJax)
+enable_math:                true   # enables math typesetting (uses MathJax) on pages with "math: true"
 enable_tooltips:            false  # enables automatic tooltip links generated
                                    # for each section titles on pages and posts
 enable_darkmode:            false   # enables switching between light/dark modes
@@ -356,7 +365,7 @@ jquery:
   version: "3.6.0"
   integrity: "sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
 mathjax:
-  version: "3.2.0"
+  version: "4.1.3"
 masonry:
   version: "4.2.2"
   integrity: "sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI="
