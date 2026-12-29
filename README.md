@@ -472,7 +472,7 @@ Drafts stay on this computer: git ignores `_drafts/` and `_private/`, so back th
 1. Copy `_drafts/template.md` to `_drafts/my-post.md` and delete the `published: false` line.
 2. Run `bundle install` once, then `bundle exec jekyll serve --drafts`, and open <http://localhost:4000/blog/>. If the draft has a future date, add `--future`.
 
-For a post in Portuguese, set `lang: pt-BR`; to link it to its English version, set `translation:` in either post to the other's file name, without the date and `.md`.
+For a post in Portuguese, set `lang: pt-BR`, and `locale: pt-BR` under `scholar:` for the reference list wording; to link it to its English version, set `translation:` in either post to the other's file name, without the date and `.md`.
 
 Any image in a post is public once it is committed to `assets/img/`.
 
