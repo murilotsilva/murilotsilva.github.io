@@ -1,0 +1,17 @@
+{%- comment -%}
+  Sets "counterpart" to the published post that is this post in the other language, or to nil.
+  Two posts are a pair if either one names the other in its "translation" field.
+{%- endcomment -%}
+{%- assign counterpart = nil -%}
+{%- if page.collection == 'posts' -%}
+  {%- assign page_lang = page.lang | default: site.lang -%}
+  {%- for p in site.posts -%}
+    {%- assign p_lang = p.lang | default: site.lang -%}
+    {%- if p_lang != page_lang -%}
+      {%- if p.slug == page.translation or p.translation == page.slug -%}
+        {%- assign counterpart = p -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

@@ -18,7 +18,7 @@
     {%- else -%}
         {%- capture title -%}{{ site.title }}{%- endcapture -%}
     {%- endif -%}
-    {% if page.url == '/blog/index.html' %}
+    {% if page.url == '/blog/' %}
         {{ site.blog_nav_title }} | {{ title }}
     {%- elsif page.title != "blank" and page.url != "/" -%}
         {%- if page.title == nil or page.title == "" -%}
@@ -47,7 +47,7 @@
     {% if page.og_image or site.og_image -%}
     <meta property="og:image" content="{%- if page.og_image -%}{{ page.og_image | absolute_url }}{%- else -%}{{ site.og_image }}{%- endif -%}" />
     {%- endif %}
-    <meta property="og:locale" content="{{ site.lang }}" />
+    <meta property="og:locale" content="{%- if page.collection != 'posts' -%}{{ site.lang }}{%- elsif page.lang == 'pt-BR' -%}pt_BR{%- else -%}en_CA{%- endif -%}" />
 
     <!-- Twitter card -->
     <meta name="twitter:card" content="summary" />

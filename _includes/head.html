@@ -23,6 +23,11 @@
     {%- if site.posts.size > 0 %}
     <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | absolute_url }}" title="{{ site.blog_name }}">
     {%- endif %}
+    {%- include post_counterpart.html %}
+    {%- if counterpart %}
+    <link rel="alternate" hreflang="{{ page.lang | default: site.lang }}" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="{{ counterpart.lang | default: site.lang }}" href="{{ counterpart.url | absolute_url }}">
+    {%- endif %}
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
     
     <!-- Dark Mode -->

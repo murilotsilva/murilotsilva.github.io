@@ -1,16 +1,6 @@
 ---
 layout: default
 title: Scattered Notes
-pagination:
-  enabled: true
-  collection: posts
-  permalink: /page/:num/
-  per_page: 5
-  sort_field: date
-  sort_reverse: true
-  trail:
-    before: 1 # The number of links before the current page
-    after: 3  # The number of links after the current page
 ---
 
 <div class="post">
@@ -20,8 +10,16 @@ pagination:
     {% if site.blog_description %}<h2>{{ site.blog_description }}</h2>{% endif %}
   </div>
 
+  {% assign posts_pt = site.posts | where: "lang", "pt-BR" %}
+  {% assign posts_en = site.posts | where_exp: "post", "post.lang != 'pt-BR'" %}
+  {% assign groups = "en,pt-BR" | split: "," %}
+  {% for group in groups %}
+  {% if group == "pt-BR" %}{% assign posts = posts_pt %}{% else %}{% assign posts = posts_en %}{% endif %}
+  {% if posts.size > 0 %}
+  <section{% if group == "pt-BR" %} lang="pt-BR"{% endif %}>
+  {% if posts_pt.size > 0 and posts_en.size > 0 %}<h2 class="mt-5">{% if group == "pt-BR" %}Em português{% else %}In English{% endif %}</h2>{% endif %}
   <ul class="post-list">
-    {% for post in paginator.posts %}
+    {% for post in posts %}
 
     {% if post.external_source == blank %}
       {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
@@ -45,8 +43,8 @@ pagination:
                 </h3>
                 
                 <p>{{ post.description }}</p>
-                <p class="post-meta"> {{read_time}} min read &nbsp; &middot; &nbsp;
-                  {{ post.date | date: '%B %-d, %Y' }}
+                <p class="post-meta"> {{ read_time }} {% if group == "pt-BR" %}min de leitura{% else %}min read{% endif %} &nbsp; &middot; &nbsp;
+                  {% include post_date.html post=post %}
                 </p>
               </div>
             </div>
@@ -74,17 +72,20 @@ pagination:
       </h3>
       <p>{{ post.description }}</p>
       <p class="post-meta">
-        {{ read_time }} min read &nbsp; &middot; &nbsp;
-        {{ post.date | date: '%B %-d, %Y' }}
+        {{ read_time }} {% if group == "pt-BR" %}min de leitura{% else %}min read{% endif %} &nbsp; &middot; &nbsp;
+        {% include post_date.html post=post %}
         {%- if post.external_source %}
         &nbsp; &middot; &nbsp; {{ post.external_source }}
         {%- endif %}
       </p>
     {% endif %}
+        </div>
+      </div>
     </li>
     {% endfor %}
   </ul>
-
-  {% include pagination.html %}
+  </section>
+  {% endif %}
+  {% endfor %}
 
 </div>
