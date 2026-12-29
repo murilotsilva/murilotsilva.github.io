@@ -1,9 +1,0 @@
-{%- comment -%} The date of include.post, in the language of the post {%- endcomment -%}
-{%- if include.post.lang == 'pt-BR' -%}
-  {%- assign months = 'janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro' | split: ',' -%}
-  {%- assign month = include.post.date | date: '%-m' | minus: 1 -%}
-  {%- assign day = include.post.date | date: '%-d' -%}
-  {{ day }}{% if day == '1' %}º{% endif %} de {{ months[month] }} de {{ include.post.date | date: '%Y' }}
-{%- else -%}
-  {{ include.post.date | date: '%B %-d, %Y' }}
-{%- endif -%}
